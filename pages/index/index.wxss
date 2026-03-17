@@ -1,0 +1,265 @@
+/* pages/index/index.wxss */
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF5E6 0%, #FFE8D0 100%);
+  padding-bottom: 40rpx;
+}
+
+/* 顶部标题 */
+.header {
+  width: 100%;
+  text-align: center;
+  padding: 40rpx 0 20rpx;
+}
+
+.title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #FF6B35;
+  letter-spacing: 4rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: #FF9A6C;
+  margin-top: 8rpx;
+}
+
+/* 转盘外层 */
+.wheel-wrapper {
+  position: relative;
+  width: 680rpx;
+  height: 680rpx;
+  margin: 20rpx auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 指针 */
+.pointer-wrap {
+  position: absolute;
+  top: -10rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pointer {
+  width: 0;
+  height: 0;
+  border-left: 22rpx solid transparent;
+  border-right: 22rpx solid transparent;
+  border-top: 60rpx solid #FF3B30;
+  filter: drop-shadow(0 4rpx 8rpx rgba(255, 59, 48, 0.5));
+}
+
+.pointer-shadow {
+  width: 30rpx;
+  height: 30rpx;
+  background: #CC2A22;
+  border-radius: 50%;
+  margin-top: -10rpx;
+}
+
+/* 画布容器 */
+.canvas-wrap {
+  width: 640rpx;
+  height: 640rpx;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 12rpx #FF6B35,
+    0 0 0 20rpx #FFD700,
+    0 0 0 28rpx #FF6B35,
+    0 20rpx 60rpx rgba(255, 107, 53, 0.4);
+  overflow: hidden;
+}
+
+.wheel-canvas {
+  display: block;
+  border-radius: 50%;
+}
+
+/* 中心按钮 */
+.center-btn {
+  position: absolute;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  box-shadow:
+    0 0 0 8rpx #fff,
+    0 0 0 14rpx #FFD700,
+    0 8rpx 24rpx rgba(0,0,0,0.3);
+  transition: transform 0.1s;
+}
+
+.center-btn:active {
+  transform: scale(0.92);
+}
+
+.center-btn.spinning {
+  animation: pulse 0.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.center-btn-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.3);
+}
+
+/* 抽奖按钮 */
+.spin-btn {
+  width: 560rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 36rpx;
+  margin: 30rpx auto 0;
+  display: block;
+}
+
+.spin-btn.disabled {
+  opacity: 0.7;
+}
+
+/* 历史记录 */
+.history-section {
+  width: 680rpx;
+  margin: 40rpx auto 0;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.08);
+}
+
+.history-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.history-list {
+  max-height: 300rpx;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.history-label {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.history-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.clear-btn {
+  text-align: center;
+  color: #FF6B35;
+  font-size: 26rpx;
+  margin-top: 20rpx;
+  padding: 10rpx;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.modal-mask.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  width: 560rpx;
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 60rpx 40rpx 50rpx;
+  text-align: center;
+  transform: scale(0.8);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 20rpx 60rpx rgba(0,0,0,0.3);
+}
+
+.modal-mask.show .modal-box {
+  transform: scale(1);
+}
+
+.modal-firework {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+  animation: bounce 0.6s ease infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-16rpx); }
+}
+
+.modal-title {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.modal-prize {
+  font-size: 64rpx;
+  font-weight: bold;
+  margin-bottom: 40rpx;
+  text-shadow: 0 4rpx 12rpx rgba(0,0,0,0.15);
+}
+
+.modal-btn {
+  width: 400rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 32rpx;
+  margin: 0 auto;
+}

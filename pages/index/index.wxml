@@ -1,0 +1,72 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">🎡 幸运大转盘</text>
+    <text class="subtitle">转动命运，赢取好运！</text>
+  </view>
+
+  <!-- 转盘区域 -->
+  <view class="wheel-wrapper">
+    <!-- 指针 -->
+    <view class="pointer-wrap">
+      <view class="pointer"></view>
+      <view class="pointer-shadow"></view>
+    </view>
+
+    <!-- 转盘画布 -->
+    <view class="canvas-wrap" style="transform: rotate({{rotateAngle}}deg); transition: transform {{duration}}s cubic-bezier(0.17, 0.67, 0.12, 0.99);">
+      <canvas
+        type="2d"
+        id="wheelCanvas"
+        class="wheel-canvas"
+        style="width: {{canvasSize}}px; height: {{canvasSize}}px;"
+      ></canvas>
+    </view>
+
+    <!-- 中心按钮 -->
+    <view class="center-btn {{spinning ? 'spinning' : ''}}" bindtap="onSpin">
+      <text class="center-btn-text">{{spinning ? '...' : 'GO!'}}</text>
+    </view>
+  </view>
+
+  <!-- 抽奖按钮 -->
+  <button
+    class="spin-btn btn-primary {{spinning ? 'disabled' : ''}}"
+    bindtap="onSpin"
+    disabled="{{spinning}}"
+  >
+    {{spinning ? '转动中...' : '🎰 开始抽奖'}}
+  </button>
+
+  <!-- 历史记录 -->
+  <view class="history-section" wx:if="{{history.length > 0}}">
+    <view class="history-title">🏆 抽奖记录</view>
+    <scroll-view scroll-y class="history-list">
+      <view
+        class="history-item"
+        wx:for="{{history}}"
+        wx:key="index"
+      >
+        <view class="history-dot" style="background: {{item.color}}"></view>
+        <text class="history-label">{{item.label}}</text>
+        <text class="history-time">{{item.time}}</text>
+      </view>
+    </scroll-view>
+    <view class="clear-btn" bindtap="clearHistory">清空记录</view>
+  </view>
+
+</view>
+
+<!-- 中奖弹窗 -->
+<view class="modal-mask {{showModal ? 'show' : ''}}" bindtap="closeModal">
+  <view class="modal-box" catchtap="noop">
+    <view class="modal-firework">🎉</view>
+    <view class="modal-title">恭喜获得</view>
+    <view class="modal-prize" style="color: {{currentPrize.color}}">
+      {{currentPrize.label}}
+    </view>
+    <button class="modal-btn btn-primary" bindtap="closeModal">好的，谢谢！</button>
+  </view>
+</view>

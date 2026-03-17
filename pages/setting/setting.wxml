@@ -1,0 +1,112 @@
+<!-- pages/setting/setting.wxml -->
+<view class="container">
+
+  <view class="header">
+    <text class="title">⚙️ 转盘设置</text>
+    <text class="subtitle">自定义奖项内容和中奖概率</text>
+  </view>
+
+  <!-- 提示说明 -->
+  <view class="tip-box">
+    <text class="tip-text">💡 比例越大，中奖概率越高。所有比例之和代表总份数。</text>
+  </view>
+
+  <!-- 奖项列表 -->
+  <view class="items-list">
+    <view
+      class="item-card"
+      wx:for="{{editItems}}"
+      wx:key="index"
+    >
+      <!-- 颜色块 -->
+      <view
+        class="color-dot"
+        style="background: {{item.color}}"
+        bindtap="pickColor"
+        data-index="{{index}}"
+      >
+        <text class="color-dot-icon">🎨</text>
+      </view>
+
+      <!-- 奖项名称 -->
+      <view class="item-inputs">
+        <input
+          class="input-label"
+          value="{{item.label}}"
+          placeholder="奖项名称"
+          maxlength="8"
+          bindinput="onLabelInput"
+          data-index="{{index}}"
+        />
+        <view class="ratio-row">
+          <text class="ratio-label">比例：</text>
+          <view class="ratio-stepper">
+            <view class="stepper-btn" bindtap="decreaseRatio" data-index="{{index}}">－</view>
+            <input
+              class="ratio-input"
+              type="number"
+              value="{{item.ratio}}"
+              bindinput="onRatioInput"
+              data-index="{{index}}"
+            />
+            <view class="stepper-btn" bindtap="increaseRatio" data-index="{{index}}">＋</view>
+          </view>
+          <text class="ratio-percent">{{item.percent}}%</text>
+        </view>
+      </view>
+
+      <!-- 删除按钮 -->
+      <view
+        class="delete-btn {{editItems.length <= 2 ? 'disabled' : ''}}"
+        bindtap="deleteItem"
+        data-index="{{index}}"
+      >✕</view>
+    </view>
+  </view>
+
+  <!-- 添加奖项 -->
+  <view class="add-btn" bindtap="addItem" wx:if="{{editItems.length < 12}}">
+    <text>＋ 添加奖项</text>
+  </view>
+
+  <!-- 预设方案 -->
+  <view class="preset-section">
+    <view class="preset-title">📦 快速预设</view>
+    <scroll-view scroll-x class="preset-list">
+      <view class="preset-item" bindtap="applyPreset" data-preset="lucky">🍀 幸运抽奖</view>
+      <view class="preset-item" bindtap="applyPreset" data-preset="food">🍜 今天吃啥</view>
+      <view class="preset-item" bindtap="applyPreset" data-preset="activity">🎮 周末活动</view>
+      <view class="preset-item" bindtap="applyPreset" data-preset="decision">🤔 做决定</view>
+    </scroll-view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <button class="save-btn btn-primary" bindtap="saveSettings">
+    💾 保存设置
+  </button>
+
+  <!-- 重置按钮 -->
+  <view class="reset-btn" bindtap="resetDefault">恢复默认设置</view>
+
+</view>
+
+<!-- 颜色选择器 -->
+<view class="color-picker-mask {{showColorPicker ? 'show' : ''}}" bindtap="closeColorPicker">
+  <view class="color-picker-box" catchtap="noop">
+    <view class="color-picker-title">选择颜色</view>
+    <view class="color-grid">
+      <view
+        class="color-option {{selectedColor === color ? 'selected' : ''}}"
+        wx:for="{{colorOptions}}"
+        wx:key="*this"
+        wx:for-item="color"
+        style="background: {{color}}"
+        bindtap="selectColor"
+        data-color="{{color}}"
+      >
+        <text wx:if="{{selectedColor === color}}">✓</text>
+      </view>
+    </view>
+    <button class="color-confirm-btn btn-primary" bindtap="closeColorPicker">确定</button>
+  </view>
+</view>
